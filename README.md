@@ -336,3 +336,12 @@ Create an organization account using the signup page to access the application.
 
 Use the registered organization email and password to log in.
 
+
+## Demo Videos
+
+### Part 1 – Event Management Platform
+[Watch Demo Video 1](https://youtu.be/bj7nujCBsH8)
+
+### Part 2 – Event Management Platform
+[Watch Demo Video 2](https://youtu.be/bj7nujCBsH8)
+
