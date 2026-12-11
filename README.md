@@ -85,15 +85,19 @@ The platform provides organization authentication, event management, public regi
 - Render configured fields dynamically on the public registration page.
 - Store custom field responses with attendee registrations.
 
-### 6. Public Event Registration
-- Public event pages accessible without login.
-- Display event details and ticket categories.
+### 6. Public Event Discovery and Registration
+- Public Explore Events page accessible without login.
+- Display all published events from different organizations.
+- Show event name, category, description, date, venue, and banner image.
+- Provide navigation to individual public event pages.
+- Allow visitors to view event details and ticket categories.
 - Display dynamically configured registration forms.
-- Submit attendee information.
+- Submit attendee information without requiring an account.
 - Generate unique registration numbers.
 - Validate ticket availability and registration dates.
 - Automatically decrease available ticket quantity after successful registration.
 - Send registration confirmation emails to attendees using Gmail SMTP.
+- Provide organization login and signup links on the public homepage.
 
 ### 7. Participant Management
 - View registrations for organization-owned events.
@@ -270,6 +274,7 @@ http://localhost:5173
 | Events | PATCH | `/api/events/{id}/publish` | Publish event |
 | Events | PATCH | `/api/events/{id}/unpublish` | Unpublish event |
 | Public Events | GET | `/api/events/public/{slug}` | Get published event |
+| Public Events | GET | `/api/events/public` | Get all published events |
 | Tickets | POST | `/api/events/{eventId}/tickets` | Create ticket category |
 | Tickets | GET | `/api/events/{eventId}/tickets` | Get event ticket categories |
 | Public Tickets | GET | `/api/public/events/{slug}/tickets` | Get public ticket categories |
