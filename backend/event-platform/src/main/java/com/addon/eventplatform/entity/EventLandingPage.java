@@ -38,4 +38,7 @@ public class EventLandingPage {
     @JoinColumn(name = "event_id", nullable = false, unique = true)
     private Event event;
 
+    @Column(columnDefinition = "TEXT")
+    private String sectionsJson;
+
 }

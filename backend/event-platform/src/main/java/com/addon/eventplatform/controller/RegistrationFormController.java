@@ -48,4 +48,36 @@ public class RegistrationFormController {
                 )
         );
     }
+
+    @PutMapping("/fields/{fieldId}")
+        public ResponseEntity<RegistrationFieldResponse> updateField(
+                @PathVariable Long eventId,
+                @PathVariable Long fieldId,
+                @Valid @RequestBody CreateRegistrationFieldRequest request,
+                Authentication authentication) {
+
+        return ResponseEntity.ok(
+                registrationFormService.updateField(
+                        eventId,
+                        fieldId,
+                        request,
+                        authentication.getName()
+                )
+        );
+     }
+
+     @DeleteMapping("/fields/{fieldId}")
+     public ResponseEntity<Void> deleteField(
+                @PathVariable Long eventId,
+                @PathVariable Long fieldId,
+                Authentication authentication) {
+
+        registrationFormService.deleteField(
+                eventId,
+                fieldId,
+                authentication.getName()
+        );
+
+        return ResponseEntity.noContent().build();
+     }
 }

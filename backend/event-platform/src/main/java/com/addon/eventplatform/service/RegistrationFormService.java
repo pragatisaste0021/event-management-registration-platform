@@ -20,4 +20,17 @@ public interface RegistrationFormService {
     );
 
     List<RegistrationFieldResponse> getPublicFields(String slug);
+
+    RegistrationFieldResponse updateField(
+                Long eventId,
+                Long fieldId,
+                CreateRegistrationFieldRequest request,
+                String email
+     );
+
+     void deleteField(
+                Long eventId,
+                Long fieldId,
+                String email
+      );
 }

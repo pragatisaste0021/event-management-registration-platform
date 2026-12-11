@@ -95,6 +95,15 @@ function PublicEvent() {
         )}
       </div>
 
+        {landingPage?.sections?.map((section, index) => (
+        <div className="card mb-4" key={section.id || `${section.type}-${index}`}>
+          <div className="card-body">
+            <h3>{section.title}</h3>
+            <p style={{ whiteSpace: 'pre-line' }}>{section.content}</p>
+          </div>
+        </div>
+      ))}
+
       <h3>Event Details</h3>
       <p><strong>Category:</strong> {event.category}</p>
       <p><strong>Date:</strong> {event.startDateTime}</p>
@@ -139,45 +148,105 @@ function PublicEvent() {
           />
         </div>
 
-        {fields.map((field) => (
-          <div className="mb-3" key={field.id}>
-            <label className="form-label">{field.label}</label>
+        
+        {fields.map((field) => {
+            const options = field.options
+                ?.split(',')
+                .map((option) => option.trim())
+                .filter(Boolean) || []
 
-            {field.fieldType === 'DROPDOWN' ? (
-              <select
-                className="form-select"
-                required={field.required}
-                value={customResponses[field.fieldName] || ''}
-                onChange={(e) =>
-                  setCustomResponses({
-                    ...customResponses,
-                    [field.fieldName]: e.target.value
-                  })
-                }
-              >
-                <option value="">Select an option</option>
-                {field.options?.split(',').map((option) => (
-                  <option key={option} value={option.trim()}>
-                    {option.trim()}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input
-                type={field.fieldType === 'NUMBER' ? 'number' : 'text'}
-                className="form-control"
-                required={field.required}
-                value={customResponses[field.fieldName] || ''}
-                onChange={(e) =>
-                  setCustomResponses({
-                    ...customResponses,
-                    [field.fieldName]: e.target.value
-                  })
-                }
-              />
-            )}
-          </div>
-        ))}
+            const value = customResponses[field.fieldName] ?? ''
+
+            const handleFieldChange = (newValue) => {
+                setCustomResponses((previous) => ({
+                ...previous,
+                [field.fieldName]: newValue
+                }))
+            }
+
+            return (
+                <div className="mb-3" key={field.id}>
+                <label className="form-label d-block">
+                    {field.label}
+                    {field.required && <span className="text-danger"> *</span>}
+                </label>
+
+                {field.fieldType === 'TEXTAREA' ? (
+                    <textarea
+                    className="form-control"
+                    required={field.required}
+                    value={value}
+                    onChange={(e) => handleFieldChange(e.target.value)}
+                    rows="4"
+                    />
+                ) : field.fieldType === 'DROPDOWN' ? (
+                    <select
+                    className="form-select"
+                    required={field.required}
+                    value={value}
+                    onChange={(e) => handleFieldChange(e.target.value)}
+                    >
+                    <option value="">Select an option</option>
+                    {options.map((option) => (
+                        <option key={option} value={option}>
+                        {option}
+                        </option>
+                    ))}
+                    </select>
+                ) : field.fieldType === 'RADIO' ? (
+                    options.map((option) => (
+                    <div className="form-check" key={option}>
+                        <input
+                        className="form-check-input"
+                        type="radio"
+                        name={field.fieldName}
+                        value={option}
+                        checked={value === option}
+                        required={field.required && !value}
+                        onChange={(e) => handleFieldChange(e.target.value)}
+                        />
+                        <label className="form-check-label">{option}</label>
+                    </div>
+                    ))
+                ) : field.fieldType === 'CHECKBOX' ? (
+                    options.map((option) => {
+                    const selected = Array.isArray(value) ? value : []
+
+                    return (
+                        <div className="form-check" key={option}>
+                        <input
+                            className="form-check-input"
+                            type="checkbox"
+                            checked={selected.includes(option)}
+                            onChange={(e) => {
+                            const updated = e.target.checked
+                                ? [...selected, option]
+                                : selected.filter((item) => item !== option)
+
+                            handleFieldChange(updated)
+                            }}
+                        />
+                        <label className="form-check-label">{option}</label>
+                        </div>
+                    )
+                    })
+                ) : (
+                    <input
+                    type={{
+                        EMAIL: 'email',
+                        PHONE: 'tel',
+                        NUMBER: 'number',
+                        DATE: 'date'
+                    }[field.fieldType] || 'text'}
+                    className="form-control"
+                    required={field.required}
+                    value={value}
+                    onChange={(e) => handleFieldChange(e.target.value)}
+                    />
+                )}
+                </div>
+            )
+        })}
 
         <div className="mb-3">
           <label className="form-label">Ticket Category</label>

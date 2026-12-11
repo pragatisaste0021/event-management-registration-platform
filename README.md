@@ -1,6 +1,8 @@
 # Event Management & Registration Platform
 
-A full-stack web application that allows organizations to create and manage events, publish public event pages, configure ticket categories, build dynamic registration forms, and manage participants.
+A full-stack web application that allows organizations to create and manage events, publish customized public event pages, configure ticket categories, build dynamic registration forms, and manage event participants.
+
+The platform provides organization authentication, event management, public registration, ticket availability tracking, participant management, CSV export, and email confirmation.
 
 ## Technology Stack
 
@@ -13,61 +15,92 @@ A full-stack web application that allows organizations to create and manage even
 - Hibernate
 - MySQL
 - Maven
+- JavaMailSender for email notifications
 
 ### Frontend
 - React
 - Vite
-- React Router
+- JavaScript
 - Axios
+- React Router
 - Bootstrap
 
 ## Features Implemented
 
 ### 1. Organization Authentication
 - Organization signup and login.
-- Password encryption using BCrypt.
+- Secure password storage using BCrypt.
 - JWT-based authentication.
+- Protected APIs for authenticated organizations.
 - Organization profile retrieval.
 - Organization-specific access to events and registrations.
 
 ### 2. Event Management
-- Create, view, update and delete events.
+- Create, view, update, and delete events.
+- Store event details such as name, description, category, date, time, venue, location, and contact information.
 - Publish and unpublish events.
-- Automatically generated event slugs.
-- Organization ownership validation.
+- Generate unique event slugs.
+- Access published events through public URLs.
+- Ensure organizations can manage only their own events.
 
 ### 3. Ticket Category Management
-- Create multiple ticket categories.
-- Configure ticket prices and quantities.
-- Set registration opening and closing dates.
+- Create ticket categories for events.
+- Configure ticket name, description, price, and total quantity.
+- Set registration start and end dates.
 - Track available ticket quantities.
+- Display available ticket categories on public event pages.
+- Automatically decrease ticket availability after successful registration.
 
 ### 4. Landing Page Builder
-- Configure event heading and description.
-- Add event highlights and banner image URL.
-- Customize primary and secondary colors.
-- Select font family.
-- Public landing page access.
+- Create and save a customized landing page for an event.
+- Customize heading, description, highlights, banner image, colors, and font.
+- Add, edit, remove, and reorder landing page sections.
+- Supported sections include:
+  - About the Event
+  - Event Schedule
+  - Speakers / Guests
+  - Sponsors
+  - Venue Details
+  - FAQs
+  - Contact Information
+- Preview the landing page before saving.
+- Display the customized landing page on the public event page.
 
 ### 5. Dynamic Registration Form
-- Add custom registration fields.
-- Support text and dropdown fields.
-- Configure required and optional fields.
-- Configure dropdown options and display order.
-- Store submitted custom field responses.
+- Create custom registration fields for each event.
+- Support nine field types:
+  - TEXT
+  - TEXTAREA
+  - EMAIL
+  - PHONE
+  - NUMBER
+  - DROPDOWN
+  - RADIO
+  - CHECKBOX
+  - DATE
+- Configure fields as required or optional.
+- Add options for dropdown, radio, and checkbox fields.
+- Edit and delete existing fields.
+- Configure field display order.
+- Render configured fields dynamically on the public registration page.
+- Store custom field responses with attendee registrations.
 
 ### 6. Public Event Registration
 - Public event pages accessible without login.
 - Display event details and ticket categories.
-- Dynamic registration form fields.
+- Display dynamically configured registration forms.
 - Submit attendee information.
 - Generate unique registration numbers.
-- Automatically decrease available ticket quantity.
+- Validate ticket availability and registration dates.
+- Automatically decrease available ticket quantity after successful registration.
+- Send registration confirmation emails to attendees using Gmail SMTP.
 
 ### 7. Participant Management
-- View event registrations.
-- Search participants by name, email or registration number in the frontend.
-- Export participant information as CSV.
+- View registrations for organization-owned events.
+- Search participants using available search criteria.
+- Filter registrations by ticket category.
+- View attendee details and registration information.
+- Export participant registration data as CSV.
 
 ## Project Structure
 
@@ -76,56 +109,93 @@ EventPlatform/
 │
 ├── backend/
 │   └── event-platform/
-│       ├── src/main/java/
-│       │   └── com/addon/eventplatform/
-│       │       ├── config/
-│       │       ├── controller/
-│       │       ├── dto/
-│       │       ├── entity/
-│       │       ├── enums/
-│       │       ├── exception/
-│       │       ├── mapper/
-│       │       ├── repository/
-│       │       ├── security/
-│       │       └── service/
+│       ├── src/
+│       │   └── main/
+│       │       ├── java/com/addon/eventplatform/
+│       │       │   ├── config/
+│       │       │   ├── controller/
+│       │       │   ├── dto/
+│       │       │   ├── entity/
+│       │       │   ├── enums/
+│       │       │   ├── exception/
+│       │       │   ├── mapper/
+│       │       │   ├── repository/
+│       │       │   ├── security/
+│       │       │   ├── service/
+│       │       │   └── service/impl/
+│       │       │
+│       │       └── resources/
+│       │           └── application.properties.example
+│       │
+│       ├── .env.example
 │       └── pom.xml
 │
 ├── frontend/
 │   ├── src/
+│   │   ├── components/
 │   │   ├── pages/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   └── package.json
+│   │   ├── services/
+│   │   └── ...
+│   ├── package.json
+│   └── vite.config.js
 │
+├── .gitignore
 └── README.md
 ```
 
 ## Database Configuration
 
-Create a MySQL database:
+The application uses MySQL.
 
-```sql
-CREATE DATABASE event_platform_db;
-```
+1. Install and start MySQL.
+2. Create a database named `event_platform_db`.
+3. Configure the database connection in:
 
-Configure your local backend `application.properties`:
+   `backend/event-platform/src/main/resources/application.properties`
+
+4. Configure your JWT secret in the same file.
+5. Copy the email configuration template:
+
+   `backend/event-platform/.env.example`
+
+   to:
+
+   `backend/event-platform/.env`
+
+6. Add your Gmail SMTP credentials to the `.env` file.
+
+The `.env` file should contain:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/event_platform_db
-spring.datasource.username=YOUR_MYSQL_USERNAME
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+MAIL_USERNAME=your-gmail@gmail.com
+MAIL_PASSWORD=your-google-app-password
 ```
 
-Configure your JWT secret and expiration locally as well. Never commit real database passwords or JWT secrets.
+Use a Gmail App Password for SMTP authentication.
 
-Hibernate automatically creates and updates the database tables based on the JPA entities.
+**Important:** Never commit your actual `.env` or `application.properties` files to GitHub. The repository contains example configuration templates; use your own local credentials.
 
 ## Running the Application
 
-### Backend
+### Prerequisites
+- Java 21
+- Maven (or use the included Maven Wrapper)
+- Node.js and npm
+- MySQL
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/pragatisaste0021/event-management-registration-platform.git
+```
+
+Navigate into the project:
+
+```bash
+cd event-management-registration-platform
+```
+
+### 2. Configure the Backend
 
 Navigate to:
 
@@ -133,68 +203,95 @@ Navigate to:
 cd backend/event-platform
 ```
 
-Run:
+Configure your local `application.properties` using `application.properties.example` as a reference.
+
+Create the `.env` file using `.env.example` and configure your Gmail SMTP credentials.
+
+Make sure MySQL is running and the `event_platform_db` database exists.
+
+### 3. Run the Backend
+
+From the `backend/event-platform` directory, run:
+
+```bash
+.\mvnw.cmd clean install
+```
+
+Then start the application:
 
 ```bash
 .\mvnw.cmd spring-boot:run
 ```
 
-Backend URL:
+The backend runs at:
 
-`http://localhost:8080`
+```text
+http://localhost:8080
+```
 
-### Frontend
+### 4. Run the Frontend
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Frontend URL:
+The frontend runs at:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
 ## Important API Endpoints
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/signup` | Organization signup |
-| POST | `/api/auth/login` | Organization login |
-| GET | `/api/organizations/me` | Organization profile |
-| POST | `/api/events` | Create event |
-| GET | `/api/events` | Get organization's events |
-| PUT | `/api/events/{id}` | Update event |
-| DELETE | `/api/events/{id}` | Delete event |
-| PATCH | `/api/events/{id}/publish` | Publish event |
-| PATCH | `/api/events/{id}/unpublish` | Unpublish event |
-| POST | `/api/events/{id}/tickets` | Create ticket category |
-| PUT | `/api/events/{id}/landing-page` | Save landing page |
-| POST | `/api/events/{id}/registration-form/fields` | Add custom form field |
-| GET | `/api/events/{id}/registrations` | View participants |
-| GET | `/api/events/public/{slug}` | View public event |
-| GET | `/api/public/events/{slug}/tickets` | View public tickets |
-| POST | `/api/public/events/{slug}/tickets/{ticketCategoryId}/registrations` | Register for event |
+| Module | Method | Endpoint | Description |
+|---|---|---|---|
+| Authentication | POST | `/api/auth/signup` | Organization signup |
+| Authentication | POST | `/api/auth/login` | Organization login |
+| Organization | GET | `/api/organizations/me` | Get logged-in organization |
+| Events | POST | `/api/events` | Create event |
+| Events | GET | `/api/events` | Get organization events |
+| Events | GET | `/api/events/{id}` | Get event details |
+| Events | PUT | `/api/events/{id}` | Update event |
+| Events | DELETE | `/api/events/{id}` | Delete event |
+| Events | PATCH | `/api/events/{id}/publish` | Publish event |
+| Events | PATCH | `/api/events/{id}/unpublish` | Unpublish event |
+| Public Events | GET | `/api/events/public/{slug}` | Get published event |
+| Tickets | POST | `/api/events/{eventId}/tickets` | Create ticket category |
+| Tickets | GET | `/api/events/{eventId}/tickets` | Get event ticket categories |
+| Public Tickets | GET | `/api/public/events/{slug}/tickets` | Get public ticket categories |
+| Registration | POST | `/api/public/events/{slug}/tickets/{ticketCategoryId}/registrations` | Register attendee |
+| Participants | GET | `/api/events/{eventId}/registrations` | Get event registrations |
+
+Additional endpoints are implemented for landing page management, registration form field management, participant searching, category filtering, and CSV export.
 
 ## Security
 
-- Passwords are stored as BCrypt hashes.
-- JWT tokens are used for authenticated requests.
-- Public event and registration endpoints do not require organization login.
-- Organization ownership is checked on protected event and registration operations.
-- CORS is configured for the local React development origin.
+- JWT-based authentication for protected APIs.
+- BCrypt password hashing.
+- Spring Security for request authorization.
+- Stateless authentication.
+- CORS configured for the React frontend.
+- Public access restricted to authentication and public event/registration APIs.
+- Organization-level ownership checks to prevent access to other organizations' events and registrations.
+- Sensitive configuration and credentials excluded from version control.
 
 ## Build Verification
 
-The following commands were successfully executed during development:
-
-**Frontend**
-
-```bash
-npm run build
-```
+The following build commands were successfully executed during development:
 
 **Backend**
 
@@ -202,21 +299,35 @@ npm run build
 .\mvnw.cmd clean package
 ```
 
-Both builds completed successfully.
+**Frontend**
+
+```bash
+npm run build
+```
 
 ## Known Limitations
 
-- The organization dashboard currently displays organization details and navigation options rather than complete event analytics.
-- The landing page builder supports basic heading, description, highlights, banner image, colors, and font selection. Advanced section management and drag-and-drop reordering are not implemented.
-- The registration form builder supports adding and displaying custom fields, but editing, deleting, and reordering existing fields are not implemented.
-- Participant search on the frontend supports name, email, and registration number. Additional filtering is available through backend endpoints.
-- Email confirmations and QR-code ticket generation are not implemented.
-- The platform administrator panel is not implemented.
-- Deployment has not been completed.
+- QR code generation for attendee registrations is not implemented.
+- Dashboard analytics and event performance charts are not implemented.
+- Advanced drag-and-drop reordering for landing page sections is not implemented.
+- Date-based filtering for participant registrations is not implemented.
+- A separate admin panel is not implemented.
+- Deployment to a cloud hosting platform is not completed.
+- Registration field validation currently focuses on required fields; advanced type-specific validation can be improved.
+- Ticket availability updates can be further strengthened for high-concurrency registration scenarios.
 
 ## Assumptions
 
-- Each organization manages its own events.
-- Visitors can access published events without authentication.
-- Ticket availability decreases after a successful registration.
-- Registration fields configured by an organization are displayed on the public registration page.
+- Each organization manages its own events and registrations.
+- Only published events are accessible through public event pages.
+- Attendees can register without creating an account.
+- Ticket availability is updated after a successful registration.
+- Registration confirmation emails are sent to the attendee's provided email address.
+- Organization accounts are responsible for maintaining accurate event and ticket information.
+
+## Test Credentials
+
+Create an organization account using the signup page to access the application.
+
+Use the registered organization email and password to log in.
+

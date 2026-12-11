@@ -1,6 +1,9 @@
 package com.addon.eventplatform.dto;
 
- import lombok.Getter;
+ import java.util.List;
+import java.util.Map;
+
+import lombok.Getter;
 import lombok.Setter;
 
 @Getter
@@ -15,4 +18,6 @@ public class LandingPageResponse {
     private String primaryColor;
     private String secondaryColor;
     private String fontFamily;
+
+    private List<Map<String, Object>> sections;
 }

@@ -37,6 +37,8 @@ public class RegistrationServiceImpl implements RegistrationService {
     private final RegistrationMapper registrationMapper;
     private final RegistrationFormFieldRepository registrationFormFieldRepository;
 
+    private final EmailService emailService;
+
     private final OrganizationRepository organizationRepository;
 
     private final ObjectMapper objectMapper;
@@ -141,8 +143,22 @@ public class RegistrationServiceImpl implements RegistrationService {
 
         registrationRepository.save(registration);
 
-        return registrationMapper.toResponse(registration);
-    }
+        try {
+                emailService.sendRegistrationConfirmation(
+                        registration.getAttendeeName(),
+                        registration.getAttendeeEmail(),
+                        event.getName(),
+                        registration.getRegistrationNumber(),
+                        ticketCategory.getName()
+                );
+                } catch (Exception e) {
+                System.err.println(
+                        "Registration email could not be sent: " + e.getMessage()
+                );
+                }
+
+                return registrationMapper.toResponse(registration);
+        }
 
     @Override
     @Transactional(readOnly = true)

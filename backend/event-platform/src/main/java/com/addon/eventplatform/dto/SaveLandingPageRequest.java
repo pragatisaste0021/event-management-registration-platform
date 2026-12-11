@@ -1,5 +1,8 @@
 package com.addon.eventplatform.dto;
 
+import java.util.List;
+import java.util.Map;
+
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,4 +27,6 @@ public class SaveLandingPageRequest {
     private String secondaryColor;
 
     private String fontFamily;
+
+    private List<Map<String, Object>> sections;
 }

@@ -73,6 +73,59 @@ public class RegistrationFormServiceImpl implements RegistrationFormService {
     }
 
     @Override
+    @Transactional
+    public RegistrationFieldResponse updateField(
+                Long eventId,
+                Long fieldId,
+                CreateRegistrationFieldRequest request,
+                String email) {
+
+        var organization = organizationRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Organization not found"));
+
+        eventRepository.findByIdAndOrganization_Id(
+                eventId, organization.getId()
+        ).orElseThrow(() ->
+                new ResourceNotFoundException("Event not found"));
+
+        RegistrationFormField field = fieldRepository
+                .findByIdAndEvent_Id(fieldId, eventId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Registration field not found"));
+
+        fieldMapper.updateEntity(request, field);
+
+        RegistrationFormField updatedField = fieldRepository.save(field);
+
+        return fieldMapper.toResponse(updatedField);
+     }
+
+     @Override
+     @Transactional
+     public void deleteField(
+                Long eventId,
+                Long fieldId,
+                String email) {
+
+        var organization = organizationRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Organization not found"));
+
+        eventRepository.findByIdAndOrganization_Id(
+                eventId, organization.getId()
+        ).orElseThrow(() ->
+                new ResourceNotFoundException("Event not found"));
+
+        RegistrationFormField field = fieldRepository
+                .findByIdAndEvent_Id(fieldId, eventId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Registration field not found"));
+
+        fieldRepository.delete(field);
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public List<RegistrationFieldResponse> getPublicFields(String slug) {
 

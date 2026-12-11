@@ -25,6 +25,18 @@ public class RegistrationFieldMapper {
         return field;
     }
 
+    public void updateEntity(
+        CreateRegistrationFieldRequest request,
+        RegistrationFormField field) {
+
+        field.setLabel(request.getLabel());
+        field.setFieldName(request.getFieldName());
+        field.setFieldType(request.getFieldType());
+        field.setRequired(request.getRequired());
+        field.setOptions(request.getOptions());
+        field.setDisplayOrder(request.getDisplayOrder());
+    }
+
     public RegistrationFieldResponse toResponse(
             RegistrationFormField field) {
 
