@@ -15,4 +15,5 @@ public interface EventRepository extends JpaRepository<Event, Long> {
 
     Optional<Event> findBySlugAndStatus(String slug, String status);
 
+    List<Event> findByStatus(String status);
 }

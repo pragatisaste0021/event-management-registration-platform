@@ -10,12 +10,13 @@ import LandingPage from './pages/LandingPage'
 import RegistrationForm from './pages/RegistrationForm'
 import PublicEvent from './pages/PublicEvent'
 import Participants from './pages/Participants'
+import ExploreEvents from './pages/ExploreEvents'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/" element={<Navigate to="/explore-events" />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard" element={<Dashboard />} />
@@ -27,11 +28,12 @@ function App() {
         <Route path="/events/:id/registration-form" element={<RegistrationForm />} />
         <Route path="/event/:slug" element={<PublicEvent />} />
         <Route path="/events/:id/participants" element={<Participants />} />
+
+        {/* Public event discovery */}
+        <Route path="/explore-events" element={<ExploreEvents />} />
       </Routes>
     </BrowserRouter>
   )
 }
 
 export default App
-
-

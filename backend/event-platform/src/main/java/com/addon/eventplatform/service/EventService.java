@@ -24,4 +24,6 @@ public interface EventService {
     EventResponse unpublishEvent(Long eventId, String email);
 
     EventResponse getPublicEvent(String slug);
+
+    List<EventResponse> getPublishedEvents();
 }

@@ -149,4 +149,14 @@ public class EventServiceImpl implements EventService {
 
         return eventMapper.toResponse(event);
     }
+
+    @Override
+     public List<EventResponse> getPublishedEvents() {
+
+        List<Event> events = eventRepository.findByStatus("PUBLISHED");
+
+        return events.stream()
+                .map(eventMapper::toResponse)
+                .toList();
+     }
 }

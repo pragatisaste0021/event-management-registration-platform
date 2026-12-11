@@ -118,4 +118,12 @@ public class EventController {
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/public")
+    public ResponseEntity<List<EventResponse>> getPublishedEvents() {
+
+        List<EventResponse> events = eventService.getPublishedEvents();
+
+        return ResponseEntity.ok(events);
+    }
 }
