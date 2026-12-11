@@ -204,15 +204,15 @@ npm run build
 
 Both builds completed successfully.
 
-## Known Limitations and Future Improvements
+## Known Limitations
 
-- Landing page currently supports basic content and appearance customization; additional configurable sections and section reordering can be added.
-- Registration form currently supports basic field creation; field editing, deletion and advanced validation can be improved.
-- Participant search and CSV export are available in the frontend; additional filtering and pagination can be added.
-- Email confirmation and QR-code tickets can be added.
-- Registration capacity updates can be strengthened with database locking to handle simultaneous registrations safely.
-- Automated unit and integration test coverage can be expanded.
-- Production deployment and environment-specific configuration remain future work.
+- The organization dashboard currently displays organization details and navigation options rather than complete event analytics.
+- The landing page builder supports basic heading, description, highlights, banner image, colors, and font selection. Advanced section management and drag-and-drop reordering are not implemented.
+- The registration form builder supports adding and displaying custom fields, but editing, deleting, and reordering existing fields are not implemented.
+- Participant search on the frontend supports name, email, and registration number. Additional filtering is available through backend endpoints.
+- Email confirmations and QR-code ticket generation are not implemented.
+- The platform administrator panel is not implemented.
+- Deployment has not been completed.
 
 ## Assumptions
 
